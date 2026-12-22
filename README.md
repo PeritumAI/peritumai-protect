@@ -52,14 +52,14 @@ Nothing leaves your PC. Settings and an activity log of counts and rule names (n
 Each release has a `SHA256SUMS.txt` file and a GitHub build attestation. In PowerShell:
 
 ```powershell
-Get-FileHash .\PeritumAI-Protect-1.0.0-setup-x64.exe -Algorithm SHA256
+Get-FileHash .\PeritumAI-Protect-1.0.1-setup-x64.exe -Algorithm SHA256
 ```
 
 The hash must match the line in `SHA256SUMS.txt`. With the GitHub CLI you can also check that the file was built by this
 repository's release workflow:
 
 ```powershell
-gh attestation verify .\PeritumAI-Protect-1.0.0-setup-x64.exe --repo peritumai/peritumai-protect
+gh attestation verify .\PeritumAI-Protect-1.0.1-setup-x64.exe --repo peritumai/peritumai-protect
 ```
 
 How signing works for this project: [docs/CODE-SIGNING-POLICY.md](docs/CODE-SIGNING-POLICY.md).

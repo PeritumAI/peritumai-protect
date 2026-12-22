@@ -7,7 +7,7 @@
   Windows PowerShell 5.1 and PowerShell 7 both work.
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File build\publish-release.ps1 -Version 1.0.0
+  powershell -ExecutionPolicy Bypass -File build\publish-release.ps1 -Version 1.0.1
 #>
 param(
     [Parameter(Mandatory = $true)][string]$Version,

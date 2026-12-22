@@ -30,7 +30,7 @@ The app is published self-contained and single-file for win-x64, so users do not
 Needs the .NET 10 SDK and, for the installer, Inno Setup 6.4 or later.
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File build\publish-release.ps1 -Version 1.0.0
+powershell -ExecutionPolicy Bypass -File build\publish-release.ps1 -Version 1.0.1
 ```
 
 `-SkipInstaller` builds only the portable zip. `-SkipTests` skips the tests. Output goes to `artifacts\`.

@@ -179,7 +179,7 @@ public sealed class ProtectService
         try
         {
             var bytes = _files.BuildProtected(originalPath, read, findings, redaction);
-            if (IsOffice(originalPath))
+            if (OfficeFiles.IsOffice(Path.GetExtension(originalPath)))
             {
                 bytes = OfficePackageSanitizer.Apply(bytes, values);
                 var originalBytes = File.ReadAllBytes(originalPath);
@@ -374,7 +374,7 @@ public sealed class ProtectService
             return null;
         }
 
-        if (IsOffice(originalPath))
+        if (OfficeFiles.IsOffice(Path.GetExtension(originalPath)))
             return OfficePackageSanitizer.FindLeak(output, values);
         if (extension.Equals(".eml", StringComparison.OrdinalIgnoreCase))
             return EmlFileAdapter.FindLeak(output, values);
@@ -382,13 +382,5 @@ public sealed class ProtectService
             return ZipFileAdapter.FindLeak(output, values);
         var text = Encoding.UTF8.GetString(output);
         return OfficePackageSanitizer.FindInText(text, values, "the copy");
-    }
-
-    private static bool IsOffice(string path)
-    {
-        var extension = Path.GetExtension(path);
-        return extension.Equals(".docx", StringComparison.OrdinalIgnoreCase)
-            || extension.Equals(".xlsx", StringComparison.OrdinalIgnoreCase)
-            || extension.Equals(".pptx", StringComparison.OrdinalIgnoreCase);
     }
 }

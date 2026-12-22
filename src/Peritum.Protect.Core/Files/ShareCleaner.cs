@@ -31,7 +31,7 @@ public static class ShareCleaner
         var extension = Path.GetExtension(path);
         try
         {
-            if (IsOffice(extension))
+            if (OfficeFiles.IsOffice(extension))
                 return CleanOffice(File.ReadAllBytes(path), extension, options);
             if (extension.Equals(".pdf", StringComparison.OrdinalIgnoreCase))
                 return CleanPdf(path);
@@ -62,14 +62,6 @@ public static class ShareCleaner
 
         return null;
     }
-
-    private static bool IsOffice(string extension) =>
-        extension.Equals(".docx", StringComparison.OrdinalIgnoreCase)
-        || extension.Equals(".docm", StringComparison.OrdinalIgnoreCase)
-        || extension.Equals(".xlsx", StringComparison.OrdinalIgnoreCase)
-        || extension.Equals(".xlsm", StringComparison.OrdinalIgnoreCase)
-        || extension.Equals(".pptx", StringComparison.OrdinalIgnoreCase)
-        || extension.Equals(".pptm", StringComparison.OrdinalIgnoreCase);
 
     private static CleanPackage CleanOffice(byte[] package, string extension, CleanOptions options)
     {

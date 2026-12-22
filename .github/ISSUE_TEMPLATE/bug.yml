@@ -12,7 +12,7 @@ body:
     attributes:
       label: PeritumAI Protect version
       description: Shown on the Help page.
-      placeholder: "1.0.0"
+      placeholder: "1.0.1"
     validations:
       required: true
   - type: input

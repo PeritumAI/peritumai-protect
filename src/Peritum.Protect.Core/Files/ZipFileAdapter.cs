@@ -62,7 +62,7 @@ public sealed class ZipFileAdapter : IFileAdapter, IPackageFile
                 try
                 {
                     var protectedBytes = _router!.BuildProtected(temp, piece.Nested, local, mode);
-                    if (IsOffice(piece.Extension))
+                    if (OfficeFiles.IsOffice(piece.Extension))
                         protectedBytes = OfficePackageSanitizer.Apply(protectedBytes, values);
                     var created = archive.CreateEntry(entryName, CompressionLevel.NoCompression);
                     using var writer = created.Open();
@@ -113,7 +113,7 @@ public sealed class ZipFileAdapter : IFileAdapter, IPackageFile
         var extension = Path.GetExtension(name);
         if (extension.Equals(".eml", StringComparison.OrdinalIgnoreCase))
             return EmlFileAdapter.FindLeak(data, values);
-        if (IsOffice(extension))
+        if (OfficeFiles.IsOffice(extension))
             return OfficePackageSanitizer.FindLeak(data, values);
         if (extension.Equals(".zip", StringComparison.OrdinalIgnoreCase))
         {
@@ -360,16 +360,9 @@ public sealed class ZipFileAdapter : IFileAdapter, IPackageFile
     }
 
     private static bool IsPackage(string extension) =>
-        extension.Equals(".docx", StringComparison.OrdinalIgnoreCase) ||
-        extension.Equals(".xlsx", StringComparison.OrdinalIgnoreCase) ||
-        extension.Equals(".pptx", StringComparison.OrdinalIgnoreCase) ||
+        OfficeFiles.IsOffice(extension) ||
         extension.Equals(".eml", StringComparison.OrdinalIgnoreCase) ||
         extension.Equals(".zip", StringComparison.OrdinalIgnoreCase);
-
-    private static bool IsOffice(string extension) =>
-        extension.Equals(".docx", StringComparison.OrdinalIgnoreCase) ||
-        extension.Equals(".xlsx", StringComparison.OrdinalIgnoreCase) ||
-        extension.Equals(".pptx", StringComparison.OrdinalIgnoreCase);
 
     private static string RedactedName(Model model, string name, IReadOnlyList<Finding> findings, CopyRedaction mode)
     {

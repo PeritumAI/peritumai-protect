@@ -120,7 +120,7 @@ public sealed class EmlFileAdapter : IFileAdapter, IPackageFile
             try
             {
                 var protectedBytes = _router!.BuildProtected(temp, piece.Nested, local, mode);
-                if (IsOffice(piece.Extension))
+                if (OfficeFiles.IsOffice(piece.Extension))
                     protectedBytes = OfficePackageSanitizer.Apply(protectedBytes, values);
                 if (IsTextExtension(piece.Extension))
                     WriteText(sb, boundary, Encoding.UTF8.GetString(protectedBytes), fileName);
@@ -404,16 +404,9 @@ public sealed class EmlFileAdapter : IFileAdapter, IPackageFile
     };
 
     private static bool IsPackage(string extension) =>
-        extension.Equals(".docx", StringComparison.OrdinalIgnoreCase) ||
-        extension.Equals(".xlsx", StringComparison.OrdinalIgnoreCase) ||
-        extension.Equals(".pptx", StringComparison.OrdinalIgnoreCase) ||
+        OfficeFiles.IsOffice(extension) ||
         extension.Equals(".eml", StringComparison.OrdinalIgnoreCase) ||
         extension.Equals(".zip", StringComparison.OrdinalIgnoreCase);
-
-    private static bool IsOffice(string extension) =>
-        extension.Equals(".docx", StringComparison.OrdinalIgnoreCase) ||
-        extension.Equals(".xlsx", StringComparison.OrdinalIgnoreCase) ||
-        extension.Equals(".pptx", StringComparison.OrdinalIgnoreCase);
 
     private static bool IsTextExtension(string extension) =>
         extension.Equals(".txt", StringComparison.OrdinalIgnoreCase) ||

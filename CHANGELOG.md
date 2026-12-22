@@ -2,6 +2,15 @@
 
 All notable changes to PeritumAI Protect are listed here. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1]
+
+### Fixed
+
+- A protected or reversible copy of a macro file (`.docm`, `.xlsm`, `.pptm`) could keep a removed value, such as an email address, in a link target or in the document title. The copy is now cleaned and checked like a `.docx`, `.xlsx` or `.pptx` copy, also when the macro file is inside a `.zip`. Copies of macro files made with 1.0.0 should be made again.
+- An `.eml` with such a macro file attached was refused. The copy is now made.
+
+The macros stay in a protected copy, and the text inside macro code is not checked. **Clean for sharing** removes the macros.
+
 ## [1.0.0] - 2026-11-13
 
 First public release.

@@ -51,11 +51,11 @@ public static class OfficePackageValidator
 
     private static OpenXmlPackage? Open(Stream stream, string extension)
     {
-        if (extension.Equals(".docx", StringComparison.OrdinalIgnoreCase))
+        if (OfficeFiles.IsWord(extension))
             return WordprocessingDocument.Open(stream, false);
-        if (extension.Equals(".xlsx", StringComparison.OrdinalIgnoreCase))
+        if (OfficeFiles.IsExcel(extension))
             return SpreadsheetDocument.Open(stream, false);
-        if (extension.Equals(".pptx", StringComparison.OrdinalIgnoreCase))
+        if (OfficeFiles.IsPowerPoint(extension))
             return PresentationDocument.Open(stream, false);
         return null;
     }
