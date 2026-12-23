@@ -11,7 +11,7 @@ Include, if you can:
 - what you did, what you expected and what happened,
 - a sample file or steps that reproduce it. Use made-up data only. Never send real personal data or real secrets.
 
-You will get a reply within 7 days. Fixes are released as a new version on GitHub and on https://peritumai.com/protect. The release notes
+Fixes are released as a new version on GitHub and on https://peritumai.com/protect. The release notes
 credit the reporter unless you ask not to be named.
 
 ## Supported versions
